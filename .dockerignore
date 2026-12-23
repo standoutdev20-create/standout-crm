@@ -1,0 +1,16 @@
+.git
+node_modules
+dist
+previews
+*.zip
+website.patch
+test.mjs
+sync.mjs
+.env
+.env.*
+.DS_Store
+# macOS AppleDouble sidecars written on external drives
+**/._*
+Dockerfile
+docker-compose.yml
+.dockerignore

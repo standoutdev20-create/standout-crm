@@ -31,3 +31,13 @@ Run npm test (includes a production build) for Chrome tests using mocked CRM res
 The installed name is Standout. The manifest includes regular icons and an Android maskable icon from the original APK. iOS uses the dedicated 180px touch icon. If an existing home-screen shortcut still shows an older icon, remove that shortcut and add it again after deployment.
 
 The interface follows browser text preferences and supports Apple Dynamic Type where available. The test suite checks icon dimensions and screen overflow across 320–844px layouts with simulated root font sizes from 14px to 32px. On devices, check installation over HTTPS and test default and enlarged text, landscape rotation, keyboard entry and bottom safe-area spacing.
+
+## Docker
+
+The image builds the app with `VITE_CRM_PROXY=1` and serves it with nginx on port 8080. nginx forwards `/api/mobile/` to https://standoutdev.com, so the browser stays on one origin and the PATCH and Authorization requests avoid the CORS preflight limit. The container holds no secrets.
+
+```sh
+docker compose up -d --build   # http://127.0.0.1:8080/login
+```
+
+On an external drive, macOS `._*` sidecar files can make `docker build .` fail with "failed to xattr". Build from a tar stream instead: `COPYFILE_DISABLE=1 tar --no-xattrs --no-mac-metadata --exclude="._*" --exclude=./node_modules --exclude=./.git --exclude=./dist -cf - . | docker build -t standout-crm -f Dockerfile -`. The image also has the `/leads/` and `/login` routes from vite.config.js, and `/healthz` for health checks.

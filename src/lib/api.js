@@ -1,7 +1,10 @@
 import { getToken, logout } from "./session";
-const crm = import.meta.env.DEV
-  ? "/api/mobile/"
-  : "https://standoutdev.com/api/mobile/";
+// Same-origin proxy in dev, and in the Docker image (VITE_CRM_PROXY=1), where
+// nginx forwards /api/mobile/ to standoutdev.com. Otherwise call the live API.
+const crm =
+  import.meta.env.DEV || import.meta.env.VITE_CRM_PROXY
+    ? "/api/mobile/"
+    : "https://standoutdev.com/api/mobile/";
 export async function api(path, body, method = body ? "POST" : "GET") {
   const token = getToken();
   const res = await fetch(crm + path, {
