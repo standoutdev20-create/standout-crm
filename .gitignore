@@ -1,2 +1,6 @@
 node_modules
 dist
+
+# macOS metadata (AppleDouble sidecars written on external drives) and Finder files
+._*
+.DS_Store
